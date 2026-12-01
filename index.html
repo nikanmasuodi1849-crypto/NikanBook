@@ -4,152 +4,384 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NikanBook | کتابخانه دیجیتال</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هوش مصنوعی؛ فناوری آینده جهان</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#071426;
- color:#fff;
- font-family:Tahoma,sans-serif;
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#17212b;
+  color:#29251f;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
 }
 header{
- padding:28px 18px;
- background:linear-gradient(120deg,#102d50,#075985);
- text-align:center;
+  color:#f5e8c8;
+  text-align:center;
+  padding:18px 10px 8px;
 }
-header h1{
- color:#62e1ff;
- font-size:32px;
- margin:5px;
+header h1{font-size:22px;margin:5px}
+header p{font-size:13px;color:#c7c1b4}
+.book{
+  width:min(900px,94%);
+  min-height:570px;
+  margin:15px auto;
+  background:#e9dfc7;
+  border:9px solid #6b472b;
+  border-radius:8px;
+  box-shadow:0 12px 35px #0008;
+  padding:28px;
+  position:relative;
 }
-header p{color:#d5eaf7}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- padding:15px;
- background:#0b1d33;
+.page{display:none;animation:show .3s ease}
+.page.active{display:block}
+@keyframes show{
+  from{opacity:0;transform:translateX(10px)}
+  to{opacity:1;transform:translateX(0)}
 }
-nav a{
- color:#a9eaff;
- text-decoration:none;
- padding:8px;
+.page h2{
+  color:#754321;
+  border-bottom:2px solid #b69a6a;
+  padding-bottom:12px;
+  font-size:22px;
 }
-.hero{
- text-align:center;
- padding:55px 20px;
+.page h3{color:#80552d;margin-top:22px}
+.page p,.page li{
+  font-size:15px;
+  line-height:2.2;
+  text-align:justify;
 }
-.hero h2{font-size:27px;color:#62e1ff}
-.hero p{line-height:2;color:#c5d5e5}
-.container{max-width:950px;margin:auto;padding:20px}
-.section-title{
- border-right:4px solid #45d5ff;
- padding-right:12px;
- color:#66dcff;
+.cover{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:480px;
 }
-.books{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
- margin-top:20px;
+.cover .symbol{font-size:75px}
+.cover h2{font-size:30px;border:0}
+.cover h3{font-size:19px}
+.info{
+  margin-top:45px;
+  line-height:2.5;
+  font-size:15px;
 }
-.card{
- background:linear-gradient(145deg,#142e4c,#0d2038);
- border:1px solid #245477;
- padding:20px;
- border-radius:15px;
+.controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:12px;
 }
-.card .symbol{font-size:45px}
-.card h3{color:#70dfff}
-.card p{color:#bdcede;line-height:2;font-size:14px}
-.card a{
- display:inline-block;
- background:#087bb7;
- color:white;
- padding:11px 16px;
- border-radius:8px;
- text-decoration:none;
+button{
+  background:#a36b38;
+  color:white;
+  border:0;
+  padding:12px 22px;
+  border-radius:7px;
+  font-size:15px;
+  cursor:pointer;
 }
-.about{
- background:#102a47;
- padding:22px;
- border-radius:15px;
- line-height:2.2;
- margin-top:30px;
+button:hover{background:#754321}
+button:disabled{opacity:.4;cursor:not-allowed}
+#number{color:#f5e8c8;font-size:14px}
+.toc button{
+  display:block;
+  width:100%;
+  margin:8px 0;
+  text-align:right;
+  background:#d5c29d;
+  color:#382a1c;
 }
-footer{
- text-align:center;
- padding:25px;
- background:#06101e;
- color:#91a9c1;
- font-size:13px;
+.toc button:hover{background:#c2a878}
+footer{color:#c7c1b4;font-size:12px;padding:8px}
+@media(max-width:600px){
+  .book{padding:18px;min-height:600px}
+  .page p,.page li{font-size:14px}
+  .page h2{font-size:19px}
+  .cover h2{font-size:24px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>NIKAN BOOK</h1>
-<p>کتابخانه دیجیتال نیکان</p>
+<h1>کتابخانه دیجیتال نیکان</h1>
+<p>یک پژوهش درباره فناوری‌های نوین</p>
 </header>
 
-<nav>
-<a href="#home">خانه</a>
-<a href="#books">کتاب‌ها</a>
-<a href="#about">درباره ما</a>
-</nav>
+<main class="book">
 
-<section class="hero" id="home">
-<h2>به دنیای دانش خوش آمدید</h2>
-<p>
-اینجا جایی برای کشف ایده‌ها، یادگیری و مطالعه است.
-<br>
-کتاب‌های دیجیتال را با تجربه‌ای متفاوت بخوانید.
-</p>
-</section>
-
-<main class="container">
-<h2 class="section-title" id="books">کتابخانه من</h2>
-
-<div class="books">
-<div class="card">
+<section class="page active cover">
 <div class="symbol">🤖</div>
-<h3>هوش مصنوعی</h3>
-<p>آشنایی با فناوری‌ای که آینده جهان را تغییر می‌دهد.</p>
-<a href="#ai">مشاهده کتاب</a>
+<h2>هوش مصنوعی؛ فناوری‌ای که آینده جهان را تغییر می‌دهد</h2>
+<h3>پژوهش پایه هفتم</h3>
+<div class="info">
+نام دانش‌آموز: نیکان مسعودی<br>
+نام دبیر: آقای رمضانی<br>
+درس: پژوهش<br>
+سال تحصیلی: ۱۴۰۵–۱۴۰۶
 </div>
-
-<div class="card">
-<div class="symbol">💻</div>
-<h3>دنیای برنامه‌نویسی</h3>
-<p>آشنایی با کدنویسی و ساخت برنامه‌های رایانه‌ای.</p>
-<a href="#programming">به‌زودی</a>
-</div>
-
-<div class="card">
-<div class="symbol">🚀</div>
-<h3>فناوری آینده</h3>
-<p>نگاهی به اختراعات و فناوری‌های جدید جهان.</p>
-<a href="#future">به‌زودی</a>
-</div>
-</div>
-
-<section class="about" id="about">
-<h2>درباره NikanBook</h2>
-<p>
-NikanBook یک کتابخانه دیجیتال شخصی است که با هدف
-انتشار مطالب آموزشی و پژوهشی ساخته شده است.
-</p>
-<p>طراح و سازنده: نیکان مسعودی</p>
 </section>
 
-<section class="about" id="ai">
-<h2>کتاب هوش مصنوعی</h2>
-<p>
-هوش مصنوعی شاخه‌ای از علوم رایانه است که به ساخت
-سیستم‌هایی می‌پردازد که می‌توانند برخی وظایف هوشمندانه
-مانند تشخیص تصویر، پردازش زبان و یادگیری از داده‌ها را انجام دهند.
+<section class="page">
+<h2>فهرست مطالب</h2>
+<div class="toc">
+<button onclick="go(2)">مقدمه</button>
+<button onclick="go(3)">فصل اول: آشنایی با هوش مصنوعی</button>
+<button onclick="go(4)">فصل دوم: تاریخچه و روش کار</button>
+<button onclick="go(5)">فصل سوم: کاربردهای هوش مصنوعی</button>
+<button onclick="go(6)">فصل چهارم: مزایا و چالش‌ها</button>
+<button onclick="go(7)">آینده هوش مصنوعی</button>
+<button onclick="go(8)">نتیجه‌گیری و پیشنهادها</button>
+<button onclick="go(9)">واژه‌نامه</button>
+<button onclick="go(10)">منابع پژوهش</button>
+</div>
+</section>
 
+<section class="page">
+<h2>مقدمه</h2>
+<p>
+جهان امروز با سرعت زیادی در حال پیشرفت است. فناوری‌هایی که در گذشته فقط در داستان‌های علمی‌تخیلی دیده می‌شدند، اکنون در زندگی روزمره ما حضور دارند. یکی از مهم‌ترین این فناوری‌ها، هوش مصنوعی است.
+</p>
+<p>
+هوش مصنوعی به رایانه‌ها و دستگاه‌ها کمک می‌کند بعضی کارهایی را انجام دهند که معمولاً به توانایی‌های انسانی مانند یادگیری، تشخیص، تحلیل و حل مسئله نیاز دارند.
+</p>
+<p>
+امروزه از هوش مصنوعی در تلفن‌های همراه، خودروها، بیمارستان‌ها، مدرسه‌ها، کارخانه‌ها و بسیاری از بخش‌های دیگر استفاده می‌شود. به همین دلیل شناخت این فناوری برای دانش‌آموزان اهمیت زیادی دارد.
+</p>
+<h3>بیان مسئله</h3>
+<p>
+با گسترش هوش مصنوعی، این پرسش مطرح می‌شود که این فناوری چگونه کار می‌کند، چه فایده‌هایی دارد و چه مشکلاتی ممکن است ایجاد کند؟ آشنایی با این موضوع کمک می‌کند از فناوری آگاهانه‌تر استفاده کنیم.
+</p>
+<h3>اهمیت پژوهش</h3>
+<p>
+هوش مصنوعی می‌تواند روش یادگیری، کار کردن و ارتباط انسان‌ها را تغییر دهد. بررسی آن باعث می‌شود با فرصت‌ها و محدودیت‌های فناوری‌های جدید آشنا شویم.
+</p>
+</section>
+
+<section class="page">
+<h2>فصل اول: آشنایی با هوش مصنوعی</h2>
+<h3>هوش مصنوعی چیست؟</h3>
+<p>
+هوش مصنوعی شاخه‌ای از علوم رایانه است که به ساخت برنامه‌ها و سیستم‌هایی می‌پردازد که می‌توانند کارهایی مانند تشخیص تصویر، فهم زبان، پیش‌بینی و تصمیم‌گیری را انجام دهند.
+</p>
+<p>
+برای مثال، وقتی تلفن همراه چهره صاحب خود را تشخیص می‌دهد یا یک برنامه گفتار انسان را به متن تبدیل می‌کند، از روش‌های هوش مصنوعی استفاده شده است.
+</p>
+<h3>آیا هوش مصنوعی مانند انسان فکر می‌کند؟</h3>
+<p>
+خیر. هوش مصنوعی اطلاعات را با روش‌های محاسباتی و الگوریتم‌ها پردازش می‌کند. ممکن است پاسخ‌های بسیار هوشمندانه‌ای تولید کند، اما این موضوع به معنی داشتن احساسات، تجربه‌های انسانی یا آگاهی مانند انسان نیست.
+</p>
+<h3>انواع هوش مصنوعی</h3>
+<ul>
+<li>هوش مصنوعی محدود: برای انجام یک یا چند وظیفه مشخص طراحی می‌شود؛ مانند تشخیص چهره.</li>
+<li>هوش مصنوعی عمومی: ایده‌ای پژوهشی درباره سیستمی است که بتواند در زمینه‌های گوناگون مانند انسان یاد بگیرد و عمل کند. چنین سیستمی هنوز به شکل کامل محقق نشده است.</li>
+<li>هوش مصنوعی مولد: می‌تواند بر اساس درخواست کاربر، متن، تصویر، صدا یا محتوای دیگری تولید کند.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>فصل دوم: تاریخچه و روش کار</h2>
+<h3>آغاز هوش مصنوعی</h3>
+<p>
+ایده ساخت ماشین‌هایی که بتوانند رفتارهای هوشمندانه داشته باشند، از مدت‌ها پیش ذهن دانشمندان را به خود مشغول کرده بود. در سال ۱۹۵۰، آلن تورینگ درباره امکان هوشمندانه رفتار کردن ماشین‌ها بحث کرد.
+</p>
+<p>
+در سال ۱۹۵۶، گروهی از پژوهشگران در یک نشست علمی در کالج دارتموث از اصطلاح «هوش مصنوعی» استفاده کردند. این رویداد یکی از نقاط مهم آغاز رسمی این رشته به شمار می‌رود.
+</p>
+<h3>یادگیری ماشین</h3>
+<p>
+یکی از بخش‌های مهم هوش مصنوعی، یادگیری ماشین است. در این روش، رایانه با بررسی نمونه‌ها و داده‌ها، الگوهایی را پیدا می‌کند و از آن‌ها برای انجام وظایف استفاده می‌کند.
+</p>
+<h3>یادگیری عمیق</h3>
+<p>
+یادگیری عمیق شاخه‌ای از یادگیری ماشین است که از شبکه‌های عصبی مصنوعی با لایه‌های متعدد استفاده می‌کند. این روش در تشخیص تصویر، پردازش صدا و زبان کاربرد دارد.
+</p>
+<h3>هوش مصنوعی چگونه آموزش می‌بیند؟</h3>
+<p>
+در بسیاری از سیستم‌ها، ابتدا داده‌های زیادی جمع‌آوری و آماده‌سازی می‌شوند. سپس مدل با استفاده از این داده‌ها آموزش می‌بیند. پس از آموزش، عملکرد آن آزمایش می‌شود تا میزان دقت و خطاهایش مشخص شود.
+</p>
+</section>
+
+<section class="page">
+<h2>فصل سوم: کاربردهای هوش مصنوعی</h2>
+<h3>۱. آموزش و مدرسه</h3>
+<p>
+هوش مصنوعی می‌تواند در توضیح درس‌ها، ساخت تمرین، ترجمه متن و پیشنهاد روش‌های یادگیری کمک کند. معلم نیز می‌تواند از ابزارهای هوشمند برای آماده‌سازی بعضی فعالیت‌های آموزشی استفاده کند.
+</p>
+<h3>۲. پزشکی و سلامت</h3>
+<p>
+برخی سیستم‌های هوش مصنوعی به پزشکان کمک می‌کنند تصاویر پزشکی را بررسی کنند یا اطلاعات را سریع‌تر تحلیل کنند. تصمیم نهایی پزشکی باید با نظارت متخصصان انجام شود.
+</p>
+<h3>۳. حمل‌ونقل</h3>
+<p>
+در خودروهای پیشرفته، هوش مصنوعی می‌تواند اطلاعات دوربین‌ها و حسگرها را بررسی کند و در تشخیص موانع یا کمک به راننده نقش داشته باشد.
+</p>
+<h3>۴. کشاورزی</h3>
+<p>
+کشاورزان می‌توانند از فناوری‌های هوشمند برای بررسی وضعیت زمین، شناسایی آفت‌ها و مدیریت بهتر مصرف آب استفاده کنند.
+</p>
+<h3>۵. صنعت</h3>
+<p>
+در کارخانه‌ها، سیستم‌های هوشمند می‌توانند کیفیت محصولات را بررسی کنند، خرابی بعضی دستگاه‌ها را پیش‌بینی کنند و به افزایش دقت تولید کمک کنند.
+</p>
+<h3>۶. سرگرمی و بازی</h3>
+<p>
+در بازی‌های رایانه‌ای، هوش مصنوعی می‌تواند رفتار شخصیت‌های غیرقابل‌بازی را کنترل کند و تجربه بازی را متنوع‌تر سازد. همچنین در پیشنهاد فیلم و موسیقی کاربرد دارد.
+</p>
+</section>
+
+<section class="page">
+<h2>فصل چهارم: مزایا و چالش‌ها</h2>
+<h3>مزایای هوش مصنوعی</h3>
+<ul>
+<li>افزایش سرعت انجام بعضی کارها</li>
+<li>کمک به بررسی حجم زیادی از اطلاعات</li>
+<li>کاهش برخی خطاهای تکراری</li>
+<li>کمک به پژوهش‌های علمی</li>
+<li>آسان‌تر کردن دسترسی به ابزارهای آموزشی</li>
+<li>کمک به افراد دارای بعضی محدودیت‌های حرکتی یا حسی</li>
+</ul>
+<h3>چالش‌ها و مشکلات</h3>
+<p>
+هوش مصنوعی در کنار مزایای خود، مشکلاتی نیز دارد. اگر اطلاعات آموزشی آن نادرست یا ناقص باشد، ممکن است پاسخ اشتباه تولید کند.
+</p>
+<p>
+حفظ حریم خصوصی نیز اهمیت زیادی دارد. اطلاعات شخصی افراد نباید بدون اجازه و دلیل مناسب جمع‌آوری یا منتشر شود.
+</p>
+<p>
+یکی دیگر از نگرانی‌ها، انتشار تصاویر و خبرهای ساختگی است. گاهی محتوای تولیدشده با هوش مصنوعی واقعی به نظر می‌رسد، در حالی که حقیقت ندارد.
+</p>
+<h3>مسئولیت انسان</h3>
+<p>
+هوش مصنوعی باید با دقت و مسئولیت استفاده شود. انسان‌ها باید نتایج مهم را بررسی کنند، منابع را بسنجند و تصمیم‌های حساس را تنها به یک برنامه واگذار نکنند.
+</p>
+</section>
+
+<section class="page">
+<h2>آینده هوش مصنوعی</h2>
+<p>
+هوش مصنوعی احتمالاً در سال‌های آینده نقش گسترده‌تری در زندگی انسان‌ها خواهد داشت. پژوهشگران تلاش می‌کنند سیستم‌هایی بسازند که دقیق‌تر، امن‌تر و قابل اعتمادتر باشند.
+</p>
+<h3>تغییر در مشاغل</h3>
+<p>
+برخی کارها ممکن است با کمک هوش مصنوعی سریع‌تر انجام شوند و بعضی شغل‌ها تغییر کنند. در کنار این تغییرات، نیاز به مهارت‌های تازه مانند برنامه‌نویسی، تحلیل اطلاعات و ارزیابی نتایج بیشتر می‌شود.
+</p>
+<h3>نقش دانش‌آموزان</h3>
+<p>
+دانش‌آموزان امروز می‌توانند با یادگیری علوم رایانه، ریاضی، زبان و مهارت حل مسئله برای آینده آماده شوند. مهم است که علاوه بر استفاده از ابزارهای هوشمند، خودشان نیز فکر کردن و یاد گرفتن را تمرین کنند.
+</p>
+<h3>هوش مصنوعی مسئولانه</h3>
+<p>
+آینده خوب این فناوری به تصمیم‌های انسان‌ها بستگی دارد. رعایت عدالت، امنیت، شفافیت و احترام به حریم خصوصی از اصول مهم استفاده مسئولانه از هوش مصنوعی است.
+</p>
+</section>
+
+<section class="page">
+<h2>نتیجه‌گیری و پیشنهادها</h2>
+<h3>نتیجه‌گیری</h3>
+<p>
+در این پژوهش با مفهوم هوش مصنوعی، تاریخچه، روش کار و کاربردهای آن آشنا شدیم. فهمیدیم که این فناوری در زمینه‌هایی مانند آموزش، پزشکی، حمل‌ونقل، کشاورزی و صنعت استفاده می‌شود.
+</p>
+<p>
+هوش مصنوعی می‌تواند بسیاری از کارها را آسان‌تر کند، اما همیشه درست عمل نمی‌کند و ممکن است مشکلاتی مانند انتشار اطلاعات نادرست یا تهدید حریم خصوصی ایجاد کند.
+</p>
+<p>
+بنابراین بهترین راه این است که انسان‌ها از هوش مصنوعی به عنوان یک ابزار کمکی استفاده کنند و در کنار آن، مهارت تفکر و بررسی اطلاعات را تقویت کنند.
+</p>
+<h3>پیشنهادها</h3>
+<ul>
+<li>دانش‌آموزان درباره کاربردها و محدودیت‌های هوش مصنوعی مطالعه کنند.</li>
+<li>پاسخ‌های ابزارهای هوشمند را با منابع معتبر بررسی کنند.</li>
+<li>اطلاعات شخصی خود را در ابزارهای ناشناس وارد نکنند.</li>
+<li>مدرسه‌ها آموزش سواد دیجیتال را جدی بگیرند.</li>
+<li>از هوش مصنوعی برای یادگیری استفاده شود، نه برای کنار گذاشتن فکر کردن.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>واژه‌نامه</h2>
+<p><b>هوش مصنوعی:</b> فناوری ساخت سیستم‌هایی که برخی وظایف هوشمندانه را انجام می‌دهند.</p>
+<p><b>الگوریتم:</b> مجموعه‌ای از دستورها برای حل یک مسئله.</p>
+<p><b>داده:</b> اطلاعاتی که برای بررسی یا آموزش استفاده می‌شوند.</p>
+<p><b>یادگیری ماشین:</b> روشی که در آن رایانه از داده‌ها الگو یاد می‌گیرد.</p>
+<p><b>یادگیری عمیق:</b> روشی مبتنی بر شبکه‌های عصبی چندلایه.</p>
+<p><b>مدل:</b> برنامه‌ای آموزش‌دیده که برای انجام یک وظیفه به کار می‌رود.</p>
+<p><b>شبکه عصبی مصنوعی:</b> ساختاری محاسباتی الهام‌گرفته از برخی ویژگی‌های مغز انسان.</p>
+<p><b>هوش مصنوعی مولد:</b> نوعی هوش مصنوعی که محتوای تازه تولید می‌کند.</p>
+<p><b>حریم خصوصی:</b> حق افراد برای محافظت از اطلاعات شخصی خود.</p>
+<p><b>داده آموزشی:</b> اطلاعاتی که برای آموزش یک مدل استفاده می‌شوند.</p>
+</section>
+
+<section class="page">
+<h2>منابع پژوهش</h2>
+<p>برای آشنایی بیشتر با موضوع، از منابع آموزشی و علمی زیر استفاده شده است:</p>
+<ol>
+<li>UNESCO، مطالب مربوط به هوش مصنوعی و آموزش.</li>
+<li>OECD، اصول و سیاست‌های هوش مصنوعی.</li>
+<li>Stanford Institute for Human-Centered AI، پژوهش‌های هوش مصنوعی انسان‌محور.</li>
+<li>Stanford Encyclopedia of Philosophy، مدخل هوش مصنوعی.</li>
+<li>IBM، مطالب آموزشی درباره هوش مصنوعی و یادگیری ماشین.</li>
+</ol>
+<h3>سخن پایانی</h3>
+<p>
+فناوری زمانی ارزشمند است که در خدمت انسان و بهتر شدن زندگی او باشد. شناخت هوش مصنوعی به ما کمک می‌کند آینده را آگاهانه‌تر بسازیم.
+</p>
+<p style="text-align:center;margin-top:45px;color:#80552d">
+پایان پژوهش<br>
+نیکان مسعودی
+</p>
+</section>
+
+</main>
+
+<div class="controls">
+<button id="prev" onclick="change(-1)">صفحه قبل</button>
+<span id="number">صفحه ۱ از ۱۱</span>
+<button id="next" onclick="change(1)">صفحه بعد</button>
+</div>
+
+<footer>کتاب دیجیتال پژوهشی | طراحی شده برای نیکان</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let current = 0;
+
+function showPage(){
+  pages.forEach((p,i)=>p.classList.toggle("active",i===current));
+  document.getElementById("number").textContent =
+    "صفحه " + (current+1) + " از " + pages.length;
+  document.getElementById("prev").disabled = current===0;
+  document.getElementById("next").disabled = current===pages.length-1;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function change(step){
+  current=Math.max(0,Math.min(pages.length-1,current+step));
+  showPage();
+}
+function go(page){
+  current=page-1;
+  showPage();
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft") change(1);
+  if(e.key==="ArrowRight") change(-1);
+});
+let startX=0;
+document.querySelector(".book").addEventListener("touchstart",e=>{
+  startX=e.changedTouches[0].screenX;
+});
+document.querySelector(".book").addEventListener("touchend",e=>{
+  const diff=e.changedTouches[0].screenX-startX;
+  if(Math.abs(diff)>60) change(diff>0?1:-1);
+});
+showPage();
+</script>
+
+</body>
+</html>
